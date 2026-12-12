@@ -57,6 +57,10 @@ Este libro está diseñado como un manual de ingeniería de software orientado a
 
 ---
 
+- [Anexo: Glosario Esencial desde Cero](capitulos/anexo-glosario.md)
+
+---
+
 ## Cómo usar este repositorio
 
 1. **Lee en orden secuencial:** Cada capítulo apoya sus conceptos en los invariantes y fronteras definidos en los anteriores.
