@@ -16,3 +16,5 @@ Un libro corto y claro para personas sin experiencia en programación que quiere
 - *Capítulo 5: Publicar en internet y cuidar lo que ya funciona* (próximamente)
 - *Capítulo 6: Qué es un agente de IA, cómo pedirle bien y cómo auditarlo* (próximamente)
 - *Capítulo 7: Cómo elegir tu stack y leer herramientas sin perderte* (próximamente)
+
+- [Capítulo 4: Reglas de negocio, permisos y por qué no confiar solo en lo que se ve](capitulos/04-reglas-y-permisos.md)
