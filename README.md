@@ -18,3 +18,5 @@ Un libro corto y claro para personas sin experiencia en programación que quiere
 - *Capítulo 7: Cómo elegir tu stack y leer herramientas sin perderte* (próximamente)
 
 - [Capítulo 4: Reglas de negocio, permisos y por qué no confiar solo en lo que se ve](capitulos/04-reglas-y-permisos.md)
+
+- [Capítulo 5: Errores, pruebas y cómo pedir cambios sin romper lo que ya funciona](capitulos/05-errores-y-pruebas.md)
