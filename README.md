@@ -12,11 +12,9 @@ Un libro corto y claro para personas sin experiencia en programación que quiere
 - [Capítulo 1: Pantallas, botones y lo que ocurre cuando alguien actúa](capitulos/01-pantallas-y-acciones.md)
 - [Capítulo 2: Dónde se guardan los datos y cómo no perder información](capitulos/02-datos-y-memoria.md)
 - [Capítulo 3: Cómo se comunican las partes de una aplicación](capitulos/03-comunicacion-y-apis.md)
-- *Capítulo 4: Permisos, seguridad y errores comunes* (próximamente)
-- *Capítulo 5: Publicar en internet y cuidar lo que ya funciona* (próximamente)
-- *Capítulo 6: Qué es un agente de IA, cómo pedirle bien y cómo auditarlo* (próximamente)
+- [Capítulo 4: Reglas de negocio, permisos y por qué no confiar solo en lo que se ve](capitulos/04-reglas-y-permisos.md)
+- [Capítulo 5: Errores, pruebas y cómo pedir cambios sin romper lo que ya funciona](capitulos/05-errores-y-pruebas.md)
+- [Capítulo 6: Qué es un agente de IA, cómo pedirle bien y cómo auditarlo](capitulos/06-agentes-ia-y-auditoria.md)
 - *Capítulo 7: Cómo elegir tu stack y leer herramientas sin perderte* (próximamente)
 
-- [Capítulo 4: Reglas de negocio, permisos y por qué no confiar solo en lo que se ve](capitulos/04-reglas-y-permisos.md)
 
-- [Capítulo 5: Errores, pruebas y cómo pedir cambios sin romper lo que ya funciona](capitulos/05-errores-y-pruebas.md)
