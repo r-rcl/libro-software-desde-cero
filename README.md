@@ -1,20 +1,86 @@
-# Cómo Crear un Software Desde Cero (Guía Práctica)
+# Software Desde Cero
 
-Un libro corto y claro para personas sin experiencia en programación que quieren entender cómo funciona un software, diseñar su propia herramienta, elegir el stack que mejor les conviene y apoyarse en una IA sin perder el control.
+**Arquitectura, sistemas distribuidos, persistencia, seguridad e ingeniería asistida por IA con rigor técnico.**
 
-## Cómo leer este libro
-- **Empieza por el Capítulo 0:** No necesitas saber programar ni conocer términos técnicos antes de leer.
-- **Avanza en orden:** Cada capítulo explica una pieza del rompecabezas usando ejemplos cotidianos (como llevar un control de clientes, casos o ventas).
-- **Aprende a elegir y a dirigir:** Al entender los conceptos, podrás comparar herramientas en internet, evaluar lo que te sugiere una IA y elegir el stack adecuado para tu proyecto.
+Este libro está diseñado como un manual de ingeniería de software orientado a construir sistemas reales, predecibles y mantenibles. En lugar de quedarse en tutoriales superficiales o recetas copiadas sin contexto, cada capítulo desmenuza los modelos mentales, las garantías técnicas, los casos borde y las decisiones de diseño que sostienen una aplicación desde el dominio hasta su operación.
 
-## Capítulos
-- [Capítulo 0: Qué es un software y cómo empieza una idea](capitulos/00-antes-de-empezar.md)
-- [Capítulo 1: Pantallas, botones y lo que ocurre cuando alguien actúa](capitulos/01-pantallas-y-acciones.md)
-- [Capítulo 2: Dónde se guardan los datos y cómo no perder información](capitulos/02-datos-y-memoria.md)
-- [Capítulo 3: Cómo se comunican las partes de una aplicación](capitulos/03-comunicacion-y-apis.md)
-- [Capítulo 4: Reglas de negocio, permisos y por qué no confiar solo en lo que se ve](capitulos/04-reglas-y-permisos.md)
-- [Capítulo 5: Errores, pruebas y cómo pedir cambios sin romper lo que ya funciona](capitulos/05-errores-y-pruebas.md)
-- [Capítulo 6: Qué es un agente de IA, cómo pedirle bien y cómo auditarlo](capitulos/06-agentes-ia-y-auditoria.md)
-- [Capítulo 7: Cómo elegir tu stack y leer herramientas sin perderte](capitulos/07-elegir-stack-y-herramientas.md)
+---
 
+## A quién va dirigido
 
+* **Constructores y desarrolladores** que quieren entender qué ocurre realmente debajo de la interfaz, la red y la base de datos.
+* **Personas que desarrollan apoyándose en agentes de IA** y necesitan criterio arquitectónico para especificar cambios con precisión, evitar complejidad accidental y auditar código generado antes de llevarlo a producción.
+
+---
+
+## Estructura del libro
+
+### [Capítulo 0: Anatomía de un Sistema de Software, Modelado de Dominio e Invariantes](capitulos/00-que-es-un-software.md)
+* El software como máquina de transformación de estado.
+* Entidades, objetos de valor, eventos de dominio e invariantes irrompibles.
+* Fuente única de verdad (*Single Source of Truth*), máquinas de estados finitos (FSM) y separación en capas.
+
+### [Capítulo 1: Interfaces Reactivas, Ciclo de Vida del Estado y Condiciones de Carrera](capitulos/01-pantallas-y-acciones.md)
+* El bucle unidireccional *Evento -> Transición -> Renderizado*.
+* Estado base, estado derivado y estado de servidor (caché remota).
+* Eliminación de estados imposibles mediante máquinas de estado en la UI, condiciones de carrera (*race conditions*), sincronización optimista vs. pesimista e idempotencia visual.
+
+### [Capítulo 2: Persistencia, Integridad Relacional, Transacciones ACID e Índices](capitulos/02-datos-y-memoria.md)
+* Formatos de transporte (JSON) frente a normalización relacional (`PK`, `FK`, `UNIQUE`, `CHECK`).
+* Transacciones ACID, bloqueo pesimista, concurrencia optimista y prevención de actualizaciones perdidas (*Lost Updates*).
+* Índices B-Tree, costo en escritura, índices compuestos, el problema de consultas N+1 y estrategias de invalidación de caché.
+
+### [Capítulo 3: Comunicación en Red, Contratos de API, Idempotencia y Resiliencia](capitulos/03-comunicacion-y-apis.md)
+* Fronteras de red, contratos explícitos y validación de entrada sin confianza.
+* Semántica HTTP y códigos de estado con criterio.
+* Presupuestos de latencia y *timeouts*, reintentos con *exponential backoff + jitter*, claves de idempotencia, *Circuit Breaker* y degradación elegante.
+
+### [Capítulo 4: Seguridad Aplicada, Control de Acceso, Secretos y Defensa en Profundidad](capitulos/04-reglas-y-permisos.md)
+* Diferencia estricta entre autenticación y autorización.
+* Prevención de IDOR (*Insecure Direct Object Reference*) y manipulación de parámetros del cliente.
+* Consultas parametrizadas, gestión de secretos, manejo seguro de errores sin fuga de información y defensa en profundidad.
+
+### [Capítulo 5: Pruebas, Depuración Sistemática, Control de Versiones y Evolución Segura](capitulos/05-errores-y-pruebas.md)
+* Depuración basada en evidencia: reproducción mínima, hipótesis y aislamiento de causa raíz.
+* Estrategia de pruebas (unitarias, integración/contrato, E2E) y cobertura de casos borde.
+* Commits atómicos en Git, migraciones versionadas, patrón *Expand and Contract* y gestión consciente de deuda técnica.
+
+### [Capítulo 6: Ingeniería de Contexto, Agentes de IA y Auditoría Rigurosa](capitulos/06-agentes-ia-y-auditoria.md)
+* Asistentes conversacionales frente a agentes con acceso a herramientas y repositorio.
+* Ingeniería de contexto: estado actual, contratos, restricciones explícitas y criterios de verificación.
+* Auditoría sistemática del `diff` (alcance, alucinaciones, invariantes, seguridad) y corte de bucles de error.
+
+### [Capítulo 7: Selección de Stack, Acoplamiento, Reversibilidad y Operación Real](capitulos/07-elegir-stack-y-herramientas.md)
+* Evaluación de herramientas por restricciones reales y costo total de propiedad.
+* Acoplamiento, cohesión y reversibilidad de decisiones arquitectónicas.
+* Lectura crítica de documentación y benchmarks, y checklist de madurez para pasar de prototipo a sistema mantenible.
+
+---
+
+## Cómo usar este repositorio
+
+1. **Lee en orden secuencial:** Cada capítulo apoya sus conceptos en los invariantes y fronteras definidos en los anteriores.
+2. **Completa cada Laboratorio de Diseño:** Al final de cada capítulo encontrarás 4 ejercicios aplicados para aterrizar los conceptos sobre un sistema real propio antes de escribir o generar código.
+3. **Usa los capítulos como referencia de auditoría:** Antes de aprobar un pull request o una edición de un agente de IA, contrasta los cambios contra las reglas de frontera, atomicidad, idempotencia y autorización descritas en el libro.
+
+---
+
+## Estructura de archivos
+
+    libro-software-desde-cero/
+    ├── README.md
+    └── capitulos/
+        ├── 00-que-es-un-software.md
+        ├── 01-pantallas-y-acciones.md
+        ├── 02-datos-y-memoria.md
+        ├── 03-comunicacion-y-apis.md
+        ├── 04-reglas-y-permisos.md
+        ├── 05-errores-y-pruebas.md
+        ├── 06-agentes-ia-y-auditoria.md
+        └── 07-elegir-stack-y-herramientas.md
+
+---
+
+## Licencia y autoría
+
+Autor: **Rubenal Rodrigo Canaviri Laura** ([r-rcl](https://github.com/r-rcl)).
