@@ -9,7 +9,7 @@ Un libro corto y claro para personas sin experiencia en programación que quiere
 
 ## Capítulos
 - [Capítulo 0: Qué es un software y cómo empieza una idea](capitulos/00-antes-de-empezar.md)
-- *Capítulo 1: Pantallas, botones y lo que ocurre cuando alguien actúa* (próximamente)
+- [Capítulo 1: Pantallas, botones y lo que ocurre cuando alguien actúa](capitulos/01-pantallas-y-acciones.md)
 - *Capítulo 2: Dónde se guardan los datos y cómo no perder información* (próximamente)
 - *Capítulo 3: Cómo se comunican las partes de una aplicación* (próximamente)
 - *Capítulo 4: Permisos, seguridad y errores comunes* (próximamente)
