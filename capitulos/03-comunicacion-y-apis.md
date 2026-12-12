@@ -6,7 +6,27 @@ En memoria local, una llamada a una función suele ser rápida y determinista: o
 
 ---
 
-## 1. Fronteras de red: Cliente, Servidor y Contratos de API
+## 1. ¿Qué es realmente una API?
+
+Una **API** (*Application Programming Interface*, o **Interfaz de Programación de Aplicaciones**) es un **contrato formal de comunicación** que define cómo un programa o sistema puede pedir datos o ejecutar acciones en otro componente o servicio sin necesitar conocer cómo está implementado por dentro.
+
+Piensa en una API como el **mostrador o menú de un restaurante**:
+* Tú no entras a la cocina, no sabes qué marca de sartén usan ni cómo está organizada la despensa (esa es la implementación interna).
+* Miras el menú (qué platos existen y qué datos o variantes piden), haces un pedido siguiendo las reglas del mostrador y recibes una respuesta (el plato o un aviso de que algo agotó).
+
+En software, el término **API** se usa en distintos niveles:
+* **API web / HTTP (muy común en aplicaciones y servicios):** Expone operaciones sobre la red (por ejemplo, `POST /api/ordenes` o `GET /api/clientes/42`) usando URLs, métodos, cabeceras y cuerpos de datos (como JSON).
+* **API de librería, módulo o sistema operativo:** Las funciones, clases o llamadas al sistema que un lenguaje o entorno te permite invocar dentro de tu propio código.
+
+Una API web típica se describe por cuatro piezas concretas:
+1. **Dirección y método:** Qué recurso o acción se invoca y con qué intención (leer, crear, actualizar, eliminar).
+2. **Cabeceras (*Headers*):** Metadatos de la petición, como el formato del contenido (`Content-Type: application/json`), credenciales/tokens o claves de idempotencia.
+3. **Cuerpo (*Body* / Payload) o parámetros:** Los datos enviados (por ejemplo, los campos de una nueva venta o filtros de búsqueda).
+4. **Respuesta:** Un código de estado y un cuerpo estructurado (éxito con datos o error explicado).
+
+---
+
+## 2. Fronteras de red: Cliente, Servidor y Contratos de API
 
 Cuando un cliente (navegador, app móvil, CLI o un servicio) habla con un servidor o API, ambos se acoplan mediante un **contrato** que define:
 * **Dirección y método / operación:** Qué recurso se consulta o qué acción se solicita (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`, o una operación RPC definida).
